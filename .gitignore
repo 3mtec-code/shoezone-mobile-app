@@ -1,0 +1,34 @@
+# Dependencies
+**/node_modules/
+
+# Expo
+**/.expo/
+**/dist/
+**/web-build/
+**/expo-env.d.ts
+
+# Native / Build artifacts
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+app/ios/
+app/android/
+
+# Metro & TypeScript
+.metro-health-check*
+*.tsbuildinfo
+
+# Logs & OS
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.log
+.DS_Store
+Thumbs.db
+
+# Local env files
+.env*.local
