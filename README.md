@@ -1,107 +1,84 @@
-================================================================
-1. GITHUB REPOSITORY DESCRIPTION (Copy & Paste into GitHub About)
-================================================================
-Full-stack shoe e-commerce mobile app built with React Native (Expo + TypeScript) and a PHP/MySQL REST API. Features guest browsing, English & Amharic (አማርኛ) UI, voice & visual shoe search, OpenStreetMap delivery pinning, Telebirr/COD payment verification, live shipment tracking, and a seller admin dashboard.
+# 👟 ShoeZone: Full-Stack Shoe E-Commerce Mobile App
 
+ShoeZone is a full-stack mobile shoe shopping app built with **React Native (Expo, TypeScript strict mode)** and a **PHP + MySQL REST API (WampServer)**. It has a mint-green athletic storefront design and supports both customer shopping and seller/admin management, in **English and Amharic (አማርኛ)**.
 
-================================================================
-2. GITHUB TOPICS (Copy & Paste into GitHub Topics)
-================================================================
-react-native, expo, typescript, php, mysql, ecommerce, mobile-app, rest-api, openstreetmap, visual-search, voice-search, amharic, react-navigation, wampserver
+## ✨ Key Features
 
+### Customer Experience
+- **Guest browsing first:** browse products, filter categories, view color variants and read reviews without logging in. Login is requested only for cart, wishlist, reviews or checkout.
+- **Authentication and security:** email/password login, register, forgot/reset password, change password, Google sign-in and phone sign-in (6-digit OTP). Tokens are stored with `expo-secure-store`.
+- **Bilingual UI (English and አማርኛ):** language switcher on Home, Login and Profile, with the choice saved.
+- **Smart search:**
+  - Debounced text search with category, price range and sort filters
+  - Voice search (English and Amharic) that understands keywords, price limits and sorting
+  - Visual search: take or pick a photo, and PHP GD finds shoes by dominant color with match percentages
+- **Product details and verified reviews:** multi-color image switcher, size selector, star breakdown, star filter, verified-purchase reviews.
+- **Cart and OpenStreetMap checkout:** live stock warnings, quantity stepper, interactive map (Leaflet + Nominatim + GPS pin), Cash on Delivery or Telebirr transaction reference.
+- **Orders and tracking:** tracking ID, estimated delivery date, shipment timeline, delivery location map, one-tap reorder, cancel pending orders.
+- **Notifications:** unread count polling with order status alerts.
 
-================================================================
-3. README CONTENT (Save as README.md or README.txt)
-================================================================
-# ShoeZone — Full-Stack Shoe E-Commerce Mobile App
+### Seller / Admin Console (role-protected drawer)
+- **Live cart activity:** alerts when customers add shoes to their cart or place orders.
+- **Analytics dashboard:** customers, active carts, orders, revenue (ETB), orders by status, low-stock alerts.
+- **Product CRUD with color variants:** create, edit and delete shoes with multipart image uploads per color.
+- **Order and payment management:** order status flow (pending → confirmed → shipped → delivered / cancelled) and payment verification (unpaid, pending_verification, paid, refunded).
+- **Category and user management:** manage categories, search users, change roles, activate or deactivate accounts.
 
-ShoeZone is a full-stack mobile shoe shopping application built with React Native (Expo, TypeScript strict mode) and a PHP + MySQL REST API (WampServer). Designed with a mint-green athletic storefront theme, it supports both Customer Shopping and Seller/Admin Management with full English and Amharic (አማርኛ) language support.
+## 🛠 Tech Stack
+| Part | Technology |
+|------|------------|
+| Mobile app | React Native, Expo, TypeScript (strict) |
+| Navigation | React Navigation (Native Stack, Bottom Tabs, Drawer) |
+| Forms and HTTP | React Hook Form + Yup, Axios |
+| Device features | Expo SecureStore, Image Picker, Location, Linear Gradient, Image, WebView (OpenStreetMap + Leaflet) |
+| Back end | PHP 8+ REST API, PDO prepared statements + transactions, PHP GD |
+| Database | MySQL / MariaDB (phpMyAdmin) |
+| Server | WampServer (Apache) |
 
-----------------------------------------------------------------
-KEY FEATURES
-----------------------------------------------------------------
-
-Customer Experience:
-- Guest Browsing First: Browse products, filter categories, inspect color variants, and read reviews without forced login; authentication is prompted only for cart, wishlist, reviews, or checkout.
-- Authentication & Security: Email/Password login, Register, Forgot/Reset Password, Change Password, Continue with Google, and Continue with Phone (6-digit OTP). Tokens are stored securely with expo-secure-store.
-- Bilingual UI (English & አማርኛ): Instant language switcher on Home, Login, and Profile screens with persisted preference.
-- Amazon-Style Smart Search:
-  * Debounced text search with category, price range, and sort filters.
-  * Voice-Based Search (English & Amharic natural-language query parser for keywords, price limits, and sorting).
-  * Visual Search (take a photo or pick from gallery; PHP GD analyzes dominant color and ranks matching shoes with match percentages).
-- Product Details & Verified Reviews: Multi-color image switcher, size selector, 5-star rating breakdown bars, star filter, and verified-purchase reviews.
-- Cart & OpenStreetMap Checkout: Live stock warnings, quantity stepper, interactive OpenStreetMap (Leaflet + Nominatim reverse geocoding + GPS pin), Cash on Delivery, and Telebirr transaction reference checkout.
-- Orders & Package Tracking: Tracking ID, estimated delivery date, vertical shipment milestone timeline, pinned OpenStreetMap delivery location, one-tap Reorder, and pending order cancellation.
-- Real-Time Notifications: Unread notification polling with order status alerts.
-
-Seller / Admin Console (Role-Protected Drawer):
-- Live Seller Cart Detection: Real-time cart activity feed and alerts whenever customers add shoes to their cart or place orders.
-- Store Analytics Dashboard: Total customers, active carts, total orders, revenue (ETB), orders by status, and low-stock alerts.
-- Product & Multi-Color Variant CRUD: Create/edit/delete shoes with quick-tap sizes and multipart image uploads per color.
-- Order & Payment Management: Strict order status state machine (pending -> confirmed -> shipped -> delivered / cancelled) and Telebirr/COD payment verification (unpaid, pending_verification, paid, refunded).
-- Category & User Management: Create, rename, and delete categories; search users, toggle roles, and activate/deactivate accounts.
-
-----------------------------------------------------------------
-TECH STACK
-----------------------------------------------------------------
-Frontend: React Native, Expo, TypeScript (strict mode), React Navigation (Native Stack, Bottom Tabs, Drawer), Axios, React Hook Form + Yup, Expo SecureStore, Expo Image Picker, Expo Location, React Native WebView (OpenStreetMap + Leaflet), Expo Linear Gradient, Expo Image, Inter Fonts, Ionicons.
-Backend: Plain PHP 8+ REST API, MySQL / MariaDB (PDO prepared statements + transactions), PHP GD (Visual Search), Apache (.htaccess protection).
-
-----------------------------------------------------------------
-PROJECT STRUCTURE
-----------------------------------------------------------------
+## 📁 Project Structure
+```
 ShoeZone/
-├── api/                     # PHP REST API + SQL schema
-│   ├── config/database.php
-│   ├── helpers/             # auth, json response, image upload
-│   ├── auth/                # login, register, google, phone OTP, reset
-│   ├── products/            # list, detail, create, update, delete, visual_search
-│   ├── categories/          # CRUD endpoints
-│   ├── cart/                # list, add (with seller alert), update, remove, clear
-│   ├── wishlist/            # list, toggle
-│   ├── orders/              # create (FOR UPDATE locking), list, detail, cancel, reorder
-│   ├── reviews/             # verified-buyer reviews
-│   ├── notifications/       # list, unread_count, mark_read
-│   ├── admin/               # dashboard, orders, order_status, payment_status, users
+├── api/                # PHP REST API + SQL schema
+│   ├── config/         # database connection
+│   ├── helpers/        # auth, JSON response, image upload
+│   ├── auth/           # login, register, Google, phone OTP, reset
+│   ├── products/       # list, detail, create, update, delete, visual_search
+│   ├── categories/     # CRUD
+│   ├── cart/  wishlist/  orders/  reviews/  notifications/
+│   ├── admin/          # dashboard, orders, payments, users
 │   ├── database.sql
 │   └── patch_colors.sql
-├── uploads/products/        # Product shoe photos
-└── app/                     # Expo React Native TypeScript app
-    ├── App.tsx
-    ├── app.json
-    ├── babel.config.js
-    ├── tsconfig.json
-    └── src/
-        ├── config.ts
-        ├── i18n/            # English & Amharic translations
-        ├── theme/
-        ├── types/
-        ├── api/
-        ├── context/
-        ├── hooks/
-        ├── utils/
-        ├── components/
-        ├── navigation/
-        └── screens/
+├── uploads/products/   # product photos
+└── app/                # Expo React Native TypeScript app
+    └── src/            # i18n, theme, types, api, context, hooks,
+                        # utils, components, navigation, screens
+```
 
-----------------------------------------------------------------
-SETUP & INSTALLATION
-----------------------------------------------------------------
-1. Backend (WampServer + MySQL):
-   - Copy the ShoeZone folder into C:\wamp64\www\ShoeZone\.
-   - Start WampServer (wait for green icon).
-   - Import api/database.sql and api/patch_colors.sql in phpMyAdmin (or let api/config/database.php auto-bootstrap on first API request).
-   - Ensure Apache port 80 is allowed in Windows Firewall for your local Wi-Fi / Hotspot network.
+## 🚀 Setup and Installation
 
-2. Frontend (Expo Go):
-   - cd app
-   - npm install
-   - Update FALLBACK_HOST in src/config.ts with your PC IPv4 address from ipconfig (Expo Go also auto-detects Metro's LAN IP automatically).
-   - npx expo start
-   - Scan the QR code with Expo Go on your phone (same Wi-Fi / Hotspot).
+### 1. Backend (WampServer + MySQL)
+1. Copy the `ShoeZone` folder to `C:\wamp64\www\ShoeZone\`.
+2. Start WampServer and wait for the green icon.
+3. Import `api/database.sql` and `api/patch_colors.sql` in phpMyAdmin.
+4. Allow Apache (port 80) in Windows Firewall for your Wi-Fi or hotspot network.
 
-----------------------------------------------------------------
-DEMO ACCOUNTS
-----------------------------------------------------------------
-- Admin / Seller: admin@shoezone.com / Admin@123
-- Customer:       customer@shoezone.com / Customer@123
+### 2. Mobile app (Expo Go)
+```bash
+cd app
+npm install
+npx expo start
+```
+1. Set `FALLBACK_HOST` in `src/config.ts` to your PC's IPv4 address (run `ipconfig`).
+2. Scan the QR code with **Expo Go** on your phone (same Wi-Fi or hotspot).
+
+## 🔑 Demo Accounts
+| Role | Email | Password |
+|------|-------|----------|
+| Admin / Seller | admin@shoezone.com | Admin@123 |
+| Customer | customer@shoezone.com | Customer@123 |
+
+> These accounts are for demonstration only. Change them before any real use.
+
+## 📌 Notes
+- Built as a Mobile Application Development mini-project.
+- The app talks to the PHP API over local HTTP. Use HTTPS in production.
